@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Trend Weekly - Collaboration Workflow</title>
+    <style>
+        /* =================Global Reset & Navigation================= */
+        :root {
+            /* Page 1: War Room Red Theme */
+            --p1-primary: #b71c1c; 
+            --p1-accent: #d32f2f;
+            --p1-bg: #f8f9fa;
+            --p1-card-bg: #ffffff;
+            --p1-text: #212121;
+            
+            /* Page 2: Tech Blue Theme */
+            --p2-primary-bg: #f8fafc;
+            --p2-header-bg: #0f172a;
+            --p2-card-bg: #ffffff;
+            --p2-text-main: #334155;
+            --p2-accent-tw: #059669; 
+            --p2-accent-global: #2563eb;
+            --p2-timeline-line: #cbd5e1;
+            --p2-insight-bg: #fffbeb;
+            --p2-insight-border: #f59e0b;
+
+            /* Page 3: Workflow Purple/Dark Theme */
+            --p3-bg: #1a1a2e;
+            --p3-card-bg: #16213e;
+            --p3-accent: #0f3460;
+            --p3-highlight: #e94560;
+            --p3-text: #e0e0e0;
+            --p3-step-line: #533483;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f0f2f5;
+            scroll-behavior: smooth;
+        }
+
+        /* Top Navigation Bar */
+        .nav-container {
+            position: sticky;
+            top: 0;
+            z-index: 2000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 12px 0;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            border-bottom: 1px solid #ddd;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 8px 16px;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            background: #ffffff;
+            color: #555;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-btn:hover { background-color: #f5f5f5; }
+
+        .nav-btn.active {
+            color: #fff;
+            border-color: transparent;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Active Colors per Page */
+        .nav-btn.active[data-target="view-weekly"] { background: linear-gradient(135deg, #b71c1c, #d32f2f); }
+        .nav-btn.active[data-target="view-competitor"] { background: linear-gradient(135deg, #0f172a, #334155); }
+        .nav-btn.active[data-target="view-workflow"] { background: linear-gradient(135deg, #533483, #e94560); }
+
+        /* View Toggle Logic */
+        .view-section {
+            display: none;
+            padding-bottom: 50px;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .view-section.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* =================PAGE 1: AI Trend Weekly (Red UI)================= */
+        #view-weekly .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+        #view-weekly .banner { background: linear-gradient(135deg, #8e0000 0%, #b71c1c 100%); color: white; padding: 40px 30px; border-radius: 12px; margin-bottom: 30px; box-shadow: 0 10px 25px -5px rgba(183, 28, 28, 0.3); position: relative; overflow: hidden; border-left: 8px solid #ff5252; }
+        #view-weekly .banner h1 { margin: 0; font-size: 32px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+        #view-weekly .banner p { margin: 8px 0 0 0; font-size: 16px; opacity: 0.9; font-weight: 400; letter-spacing: 0.5px; }
+        #view-weekly .trend-summary { background: white; border-radius: 12px; padding: 25px 30px; margin-bottom: 30px; border-top: 4px solid var(--p1-primary); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+        #view-weekly .section-header { font-size: 18px; font-weight: 800; color: var(--p1-primary); margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
+        #view-weekly .summary-text { font-size: 16px; line-height: 1.7; color: #333; text-align: justify; margin: 0; }
+        #view-weekly .exec-analysis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 30px; }
+        #view-weekly .analysis-card { background: white; border-radius: 12px; padding: 25px; border-top: 4px solid var(--p1-primary); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); transition: transform 0.2s; }
+        #view-weekly .analysis-card:hover { transform: translateY(-3px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+        #view-weekly .analysis-title { font-size: 16px; font-weight: 700; color: var(--p1-primary); margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #eee; }
+        #view-weekly .analysis-content ul { padding-left: 20px; margin: 0; }
+        #view-weekly .analysis-content li { margin-bottom: 12px; font-size: 15px; color: #444; line-height: 1.6; }
+        #view-weekly .analysis-link { color: #0056b3; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; font-weight: 600; transition: all 0.2s; background-color: rgba(0, 86, 179, 0.05); padding: 0 4px; border-radius: 3px; }
+        #view-weekly .analysis-link:hover { background-color: #0056b3; color: white; text-decoration: none; }
+        #view-weekly .analysis-link::after { content: " ↴"; font-size: 0.8em; }
+        #view-weekly .news-section { display: grid; grid-template-columns: 350px 1fr; gap: 25px; align-items: start; scroll-margin-top: 80px; }
+        #view-weekly .news-list { background: white; border-radius: 12px; padding: 10px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); border-top: 4px solid var(--p1-primary); max-height: 800px; overflow-y: auto; }
+        #view-weekly .news-item { padding: 15px; border-bottom: 1px solid #f0f0f0; cursor: pointer; transition: background 0.2s; border-radius: 8px; margin-bottom: 5px; }
+        #view-weekly .news-item:hover { background-color: #fff5f5; }
+        #view-weekly .news-item.active { background-color: #ffebee; border-left: 3px solid var(--p1-primary); }
+        #view-weekly .news-item-header { display: flex; justify-content: space-between; margin-bottom: 6px; }
+        #view-weekly .news-num { font-weight: 800; color: var(--p1-primary); font-size: 14px; }
+        #view-weekly .news-list-title { font-size: 14px; font-weight: 700; color: #333; margin-bottom: 5px; line-height: 1.4; }
+        #view-weekly .news-list-summary { font-size: 12px; color: #666; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.4; }
+        #view-weekly .tab-content { background: white; border-radius: 12px; padding: 30px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); border-top: 4px solid var(--p1-primary); min-height: 400px; display: none; animation: fadeIn 0.3s ease; position: relative; }
+        #view-weekly .tab-content.active { display: block; }
+        #view-weekly .detail-header { border-bottom: 2px solid #f0f0f0; padding-bottom: 20px; margin-bottom: 20px; }
+        #view-weekly .detail-title { font-size: 24px; font-weight: 700; color: #222; margin: 0 0 10px 0; line-height: 1.3; }
+        #view-weekly .tags { display: flex; gap: 8px; flex-wrap: wrap; }
+        #view-weekly .tag { background: #f1f1f1; color: #555; padding: 4px 10px; border-radius: 15px; font-size: 12px; font-weight: 600; }
+        #view-weekly .detail-section { margin-bottom: 25px; }
+        #view-weekly .section-label { font-size: 13px; font-weight: 800; color: var(--p1-primary); text-transform: uppercase; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+        #view-weekly .highlight-box { background: #fff8f8; border-left: 4px solid var(--p1-primary); padding: 15px; border-radius: 0 4px 4px 0; font-size: 15px; color: #333; line-height: 1.6; font-weight: 500; }
+        #view-weekly .detail-list li { margin-bottom: 8px; font-size: 15px; color: #444; line-height: 1.6; }
+        #view-weekly .strategy-box { background: linear-gradient(to right, #fffaf0, #fff); padding: 20px; border-radius: 8px; border: 1px solid #eee; }
+        #view-weekly .strategy-text { font-size: 15px; color: #444; line-height: 1.7; text-align: justify; }
+        #view-weekly .read-source-btn { display: inline-block; margin-top: 20px; padding: 10px 20px; border: 1px solid #ddd; border-radius: 6px; background-color: #fff; color: #666; font-size: 14px; font-weight: 600; text-decoration: none; transition: all 0.2s; float: right; }
+        #view-weekly .read-source-btn:hover { border-color: var(--p1-primary); color: var(--p1-primary); background-color: #fff5f5; }
+        #view-weekly .tab-content::after { content: ""; display: table; clear: both; }
+
+        @media (max-width: 900px) {
+            #view-weekly .exec-analysis { grid-template-columns: 1fr; }
+            #view-weekly .news-section { grid-template-columns: 1fr; }
+            #view-weekly .news-list { max-height: 300px; }
+        }
+
+        /* =================PAGE 2: Competitor Watch (Blue UI)================= */
+        #view-competitor .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; position: relative; }
+        #view-competitor header { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); color: white; text-align: center; padding: 40px 20px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); border-radius: 8px; margin-bottom: 20px; }
+        #view-competitor h1 { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: 0.5px; }
+        #view-competitor .subtitle { margin-top: 10px; opacity: 0.9; font-size: 14px; font-weight: 300; }
+        #view-competitor .filter-bar { 
+            background: white; 
+            padding: 15px; 
+            border-radius: 8px; 
+            margin-bottom: 30px; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            gap: 15px; 
+            border: 1px solid #e2e8f0;
+            position: sticky;
+            top: 60px; /* Offset for top nav */
+            z-index: 100;
+        }
+        #view-competitor .container::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 4px; background-color: var(--p2-timeline-line); transform: translateX(-50%); border-radius: 2px; }
+        #view-competitor .columns-wrapper { display: flex; justify-content: space-between; }
+        #view-competitor .column { width: 47%; position: relative; }
+        #view-competitor .col-header { text-align: center; font-size: 18px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 40px; padding: 12px; border-radius: 8px; background: white; box-shadow: 0 2px 4px rgba(0,0,0,0.05); position: relative; z-index: 10; border-bottom: 4px solid; }
+        #view-competitor .tw-header { color: var(--p2-accent-tw); border-color: var(--p2-accent-tw); }
+        #view-competitor .global-header { color: var(--p2-accent-global); border-color: var(--p2-accent-global); }
+        #view-competitor .card { background: var(--p2-card-bg); border-radius: 12px; padding: 24px; margin-bottom: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); border: 1px solid var(--p2-timeline-line); position: relative; transition: transform 0.2s; }
+        #view-competitor .card:hover { transform: translateY(-3px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+        #view-competitor .tw-col .card { border-top: 5px solid var(--p2-accent-tw); }
+        #view-competitor .global-col .card { border-top: 5px solid var(--p2-accent-global); }
+        #view-competitor .card::after { content: ''; position: absolute; top: 30px; width: 16px; height: 16px; background: white; border-radius: 50%; z-index: 5; }
+        #view-competitor .tw-col .card::after { right: -44px; border: 4px solid var(--p2-accent-tw); }
+        #view-competitor .global-col .card::after { left: -44px; border: 4px solid var(--p2-accent-global); }
+        #view-competitor .meta-row { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 12px; color: #64748b; }
+        #view-competitor .date-badge { background-color: #f1f5f9; padding: 4px 10px; border-radius: 20px; font-weight: 700; }
+        #view-competitor .company { display: block; font-size: 13px; font-weight: 700; color: #94a3b8; text-transform: uppercase; margin-bottom: 6px; }
+        #view-competitor .product-title { margin: 0 0 10px 0; font-size: 18px; font-weight: 700; color: #1e293b; line-height: 1.4; }
+        #view-competitor .user-case { font-size: 15px; color: #475569; margin-bottom: 15px; line-height: 1.6; }
+        #view-competitor .insight-box { background-color: var(--p2-insight-bg); border-left: 4px solid var(--p2-insight-border); padding: 15px; border-radius: 0 4px 4px 0; margin-bottom: 15px; }
+        #view-competitor .insight-title { display: block; font-size: 11px; font-weight: 800; color: #b45309; text-transform: uppercase; margin-bottom: 5px; }
+        #view-competitor .insight-text { margin: 0; font-size: 13px; color: #78350f; }
+        #view-competitor .source-link { display: inline-flex; align-items: center; font-size: 12px; color: #64748b; text-decoration: none; border-top: 1px solid #f1f5f9; padding-top: 12px; width: 100%; }
+        #view-competitor .source-link:hover { color: var(--p2-accent-global); text-decoration: underline; }
+        #view-competitor .hidden { display: none !important; }
+        @media (max-width: 768px) {
+            #view-competitor .container::before { display: none; }
+            #view-competitor .columns-wrapper { flex-direction: column; }
+            #view-competitor .column { width: 100%; }
+            #view-competitor .card::after { display: none; }
+        }
+
+        /* =================PAGE 3: Collaboration Workflow (New)================= */
+        #view-workflow {
+            background-color: var(--p3-bg);
+            color: var(--p3-text);
+            min-height: 100vh;
+            padding-top: 40px;
+        }
+
+        #view-workflow .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        #view-workflow .workflow-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        #view-workflow .workflow-header h1 {
+            font-size: 36px;
+            font-weight: 800;
+            background: linear-gradient(to right, #e94560, #a3a1fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        #view-workflow .workflow-header p {
+            font-size: 18px;
+            color: #a0a0a0;
+        }
+
+        #view-workflow .workflow-steps {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        /* Vertical Line */
+        #view-workflow .workflow-steps::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--p3-step-line);
+            transform: translateX(-50%);
+            border-radius: 2px;
+            z-index: 0;
+        }
+
+        .step-card {
+            background: var(--p3-card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 50px;
+            position: relative;
+            z-index: 1;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .step-badge {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--p3-highlight);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 14px;
+            box-shadow: 0 4px 10px rgba(233, 69, 96, 0.4);
+            text-transform: uppercase;
+        }
+
+        .step-title {
+            text-align: center;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .prompt-container {
+            background: #0f3460;
+            border-radius: 8px;
+            padding: 15px;
+            position: relative;
+            margin-top: 15px;
+            border: 1px solid #533483;
+        }
+
+        .prompt-label {
+            font-size: 12px;
+            color: #a3a1fc;
+            margin-bottom: 8px;
+            display: block;
+            font-weight: 600;
+        }
+
+        .prompt-text {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #e0e0e0;
+            line-height: 1.6;
+            margin: 0;
+            white-space: pre-wrap;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: var(--p3-highlight);
+        }
+
+        .interaction-box {
+            text-align: center;
+            background: rgba(83, 52, 131, 0.3);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid var(--p3-highlight);
+        }
+
+        .interaction-text {
+            color: #fff;
+            font-style: italic;
+        }
+
+        /* Role Matrix Table */
+        .role-matrix {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .role-matrix th, .role-matrix td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .role-matrix th {
+            color: var(--p3-highlight);
+            font-size: 16px;
+            border-bottom: 2px solid var(--p3-highlight);
+        }
+
+        .role-matrix td {
+            color: #ccc;
+            font-size: 15px;
+        }
+
+        @media (max-width: 768px) {
+            #view-workflow .workflow-steps::before { left: 20px; }
+            .step-card { margin-left: 40px; width: auto; }
+            .step-badge { left: 0; transform: none; }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="nav-container">
+    <button class="nav-btn active" data-target="view-weekly" onclick="switchView('weekly')">
+        <span>📊</span> AI Trend Weekly
+    </button>
+    <button class="nav-btn" data-target="view-competitor" onclick="switchView('competitor')">
+        <span>🌍</span> 同業追蹤 Watch
+    </button>
+    <button class="nav-btn" data-target="view-workflow" onclick="switchView('workflow')">
+        <span>⚙️</span> 協作流程 Workflow
+    </button>
+</div>
+
+<div id="view-weekly" class="view-section active">
+    <div class="container">
+        <div class="banner">
+            <h1>AI Trend Weekly</h1>
+            <p>洞察・趨勢 | 2025 年 12 月 第 4 週</p>
+        </div>
+        <div class="trend-summary">
+            <div class="section-header"><span>📉</span> 本週趨勢摘要 (Executive Summary)</div>
+            <p class="summary-text">本週（2025年終）市場釋出明確訊號：AI 已從「概念驗證」正式硬著陸至「實體經濟」。台灣製造業與外銷訂單創下歷史新高，證實 AI 硬體建設是不可逆的長期超級週期（Supercycle）。然而，巨頭間的競爭已進入「防禦性壟斷」階段——NVIDIA 透過技術授權 Groq 來防堵推論晶片缺口，OpenAI 則透過 Codex 垂直整合開發者生態。對於 2026 年，關鍵字將是「推論效率（Inference）」與「主權 AI（Sovereign AI）」，企業需提防技術護城河加深帶來的成本上升風險。</p>
+        </div>
+        <div class="exec-analysis">
+            <div class="analysis-card">
+                <div class="analysis-title">戰略觀點一：推論戰爭與輝達防線</div>
+                <div class="analysis-content">
+                    <ul>
+                        <li><strong>防禦性收購：</strong> NVIDIA 取得 Groq 技術授權，這不只是合作，而是為了消滅潛在的「推論晶片」威脅。</li>
+                        <li><strong>市場訊號：</strong> 承認「低延遲推論 (LPU)」是未來瓶頸，先下手為強鞏固護城河。</li>
+                        <li><strong>影響：</strong> 2026 年 AI 晶片戰場將從「訓練效能」轉向「推論成本」與「延遲速度」。(<a class="analysis-link" onclick="jumpToNews(2)">News 02</a>)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="analysis-card">
+                <div class="analysis-title">戰略觀點二：實體經濟的 AI 脫鉤</div>
+                <div class="analysis-content">
+                    <ul>
+                        <li><strong>硬體先行：</strong> 儘管軟體應用變現仍有雜音，但硬體數據（製造業指數、外銷訂單）證明 AI 基礎建設需求強勁且真實。</li>
+                        <li><strong>數據背書：</strong> 連 21 紅的製造業指數顯示，AI 是支撐台灣 2025 經濟成長的唯一引擎。</li>
+                        <li><strong>啟示：</strong> 投資策略應持續鎖定「賣鏟子的人」，硬體榮景至少延續至 2026 年中。(<a class="analysis-link" onclick="jumpToNews(5)">News 05</a>, <a class="analysis-link" onclick="jumpToNews(6)">News 06</a>)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="analysis-card">
+                <div class="analysis-title">戰略觀點三：主權 AI 與地緣政治</div>
+                <div class="analysis-content">
+                    <ul>
+                        <li><strong>國家級基建：</strong> 鴻海佈局日本 AI 伺服器，顯示「數據落地」與「國產算力」成為各國政府剛需。</li>
+                        <li><strong>政治槓桿：</strong> Groq 合夥人背景（川普長子）揭示了 AI 技術與華盛頓權力核心的深度綁定。</li>
+                        <li><strong>趨勢：</strong> 2026 年 AI 採購將不再純粹看性價比，更看「政治正確」與「供應鏈安全」。(<a class="analysis-link" onclick="jumpToNews(3)">News 03</a>, <a class="analysis-link" onclick="jumpToNews(4)">News 04</a>)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="news-section" id="news-section-anchor">
+            <div class="news-list">
+                <div class="news-item active" onclick="openTab(1)"><div class="news-item-header"><span class="news-num">01.</span></div><div class="news-list-title">AI熱助攻！美科技富豪身價大增</div><div class="news-list-summary">馬斯克與黃仁勳身價暴漲，AI 仍是財富引擎。</div></div>
+                <div class="news-item" onclick="openTab(2)"><div class="news-item-header"><span class="news-num">02.</span></div><div class="news-list-title">輝達重磅結盟！取得 Groq 授權</div><div class="news-list-summary">NVIDIA 補強推論技術，鞏固霸主地位。</div></div>
+                <div class="news-item" onclick="openTab(3)"><div class="news-item-header"><span class="news-num">03.</span></div><div class="news-list-title">鴻海擬打造「日本製」AI 伺服器</div><div class="news-list-summary">聯手夏普與輝達，搶攻日本主權 AI 商機。</div></div>
+                <div class="news-item" onclick="openTab(4)"><div class="news-item-header"><span class="news-num">04.</span></div><div class="news-list-title">Groq 合夥人竟是川普長子</div><div class="news-list-summary">揭露 AI 新創背後的深厚政治人脈。</div></div>
+                <div class="news-item" onclick="openTab(5)"><div class="news-item-header"><span class="news-num">05.</span></div><div class="news-list-title">製造業生產指數連 21 紅創新高</div><div class="news-list-summary">AI 需求外溢，帶動整體製造業成長。</div></div>
+                <div class="news-item" onclick="openTab(6)"><div class="news-item-header"><span class="news-num">06.</span></div><div class="news-list-title">AI 帶旺！11月外銷訂單創新高</div><div class="news-list-summary">年增 39.5%，硬體建置需求未歇。</div></div>
+                <div class="news-item" onclick="openTab(7)"><div class="news-item-header"><span class="news-num">07.</span></div><div class="news-list-title">人工智慧基本法三讀通過</div><div class="news-list-summary">台灣 AI 發展確立法律框架與七大原則。</div></div>
+                <div class="news-item" onclick="openTab(8)"><div class="news-item-header"><span class="news-num">08.</span></div><div class="news-list-title">電商交易額衝破 8 兆元</div><div class="news-list-summary">AI 精準行銷成為推動數位經濟關鍵。</div></div>
+                <div class="news-item" onclick="openTab(9)"><div class="news-item-header"><span class="news-num">09.</span></div><div class="news-list-title">2026 美股展望：波動加劇</div><div class="news-list-summary">錯失恐懼與泡沫擔憂並存，投資風險升高。</div></div>
+                <div class="news-item" onclick="openTab(10)"><div class="news-item-header"><span class="news-num">10.</span></div><div class="news-list-title">OpenAI 推出 GPT-5.2-Codex</div><div class="news-list-summary">專為程式開發優化，強化代理式任務能力。</div></div>
+            </div>
+            
+            <div id="tab-content-container">
+                <div id="tab-1" class="tab-content active">
+                    <div class="detail-header"><h2 class="detail-title">AI熱助攻！美國十大科技富豪身價大增5,500億美元</h2><div class="tags"><span class="tag">#Wealth</span><span class="tag">#BigTech</span></div></div>
+                    <div class="detail-section"><div class="section-label">⚡ 重點速報</div><div class="highlight-box">受惠於AI狂潮，美國前十大科技富豪今年身價合計暴增5,500億美元，馬斯克穩居首富，黃仁勳身價成長37%。</div></div>
+                    <div class="detail-section"><div class="section-label">📊 關鍵細節</div><ul class="detail-list"><li>總增幅：5,500 億美元。</li><li>領頭羊：Elon Musk (Tesla/xAI) 與 Jensen Huang (NVIDIA)。</li><li>驅動力：資本市場對 AI 硬體與基礎建設的持續看好。</li></ul></div>
+                    <div class="detail-section"><div class="section-label">💡 策略解讀</div><div class="strategy-box"><p class="strategy-text">財富流向是產業最誠實的指標。資金高度集中在「基礎建設（NVIDIA）」與「應用入口（Tesla/Meta）」，顯示市場認為 AI 賽道已進入「大者恆大」階段，新創公司若無獨特技術護城河，將難以撼動巨頭地位。</p></div></div>
+                    <a href="https://money.udn.com/money/story/5599/9227691" target="_blank" class="read-source-btn">閱讀原始文章 (經濟日報) ↗</a>
+                </div>
+
+                <div id="tab-2" class="tab-content">
+                    <div class="detail-header"><h2 class="detail-title">輝達重磅結盟！取得 Groq 推論晶片技術授權</h2><div class="tags"><span class="tag">#Semiconductor</span><span class="tag">#NVIDIA</span><span class="tag">#Inference</span></div></div>
+                    <div class="detail-section"><div class="section-label">⚡ 重點速報</div><div class="highlight-box">輝達與 AI 新創 Groq 達成非獨家技術授權協議，將整合其 LPU 技術，傳支付金額約 200 億美元，補強低延遲推論能力。</div></div>
+                    <div class="detail-section"><div class="section-label">📊 關鍵細節</div><ul class="detail-list"><li>交易性質：非獨家技術授權 (Technology Licensing)。</li><li>核心技術：LPU (Language Processing Unit) 低延遲推論。</li><li>戰略意義：從「訓練霸主」跨足「推論霸主」。</li></ul></div>
+                    <div class="detail-section"><div class="section-label">💡 策略解讀</div><div class="strategy-box"><p class="strategy-text">這是典型的「防禦性壟斷」。NVIDIA 意識到隨著模型訓練成熟，市場需求將轉向「推論（使用模型）」。Groq 的 LPU 在速度上具威脅性，NVIDIA 透過授權直接將對手技術納入生態系，既消滅了潛在顛覆者，又強化了自身產品線的完整性。</p></div></div>
+                    <a href="https://money.udn.com/money/story/5612/9226520" target="_blank" class="read-source-btn">閱讀原始文章 (經濟日報) ↗</a>
+                </div>
+
+                <div id="tab-3" class="tab-content">
+                    <div class="detail-header"><h2 class="detail-title">日媒獨家：鴻海擬打造「日本製」AI 伺服器</h2><div class="tags"><span class="tag">#SupplyChain</span><span class="tag">#SovereignAI</span><span class="tag">#Foxconn</span></div></div>
+                    <div class="detail-section"><div class="section-label">⚡ 重點速報</div><div class="highlight-box">鴻海聯手夏普向日本經產省提出計畫，利用與輝達的關係爭取 GPU 配額，在日本在地生產 AI 伺服器，搶攻主權 AI 商機。</div></div>
+                    <div class="detail-section"><div class="section-label">📊 關鍵細節</div><ul class="detail-list"><li>合作方：鴻海 (Foxconn) + 夏普 (Sharp) + 輝達 (NVIDIA)。</li><li>目標市場：日本國內的主權 AI 數據中心。</li><li>優勢：解決 GPU 短缺問題，滿足日本數據落地法規。</li></ul></div>
+                    <div class="detail-section"><div class="section-label">💡 策略解讀</div><div class="strategy-box"><p class="strategy-text">「主權 AI」已成硬體廠的新出海口。各國政府不願將核心數據交由外國雲端巨頭處理，因此「在地化算力中心」需求暴增。鴻海此舉是從單純的代工製造，轉型為「國家級 AI 基礎建設服務商」，提高了議價能力。</p></div></div>
+                    <a href="https://money.udn.com/money/story/5599/9226829" target="_blank" class="read-source-btn">閱讀原始文章 (經濟日報) ↗</a>
+                </div>
+
+                <div id="tab-4" class="tab-content">
+                    <div class="detail-header"><h2 class="detail-title">新創 Groq 大有來頭，川普長子竟是合夥人</h2><div class="tags"><span class="tag">#Politics</span><span class="tag">#Groq</span></div></div>
+                    <div class="detail-section"><div class="section-label">⚡ 重點速報</div><div class="highlight-box">媒體揭露 AI 推論晶片新星 Groq 的合夥人包含川普長子，顯示該公司擁有深厚的美國政商關係網絡。</div></div>
+                    <div class="detail-section"><div class="section-label">📊 關鍵細節</div><ul class="detail-list"><li>關鍵人物：Donald Trump Jr.。</li><li>公司定位：挑戰 NVIDIA 的美國本土晶片新創。</li><li>潛在影響：可能在政府採購或貿易政策上獲得優待。</li></ul></div>
+                    <div class="detail-section"><div class="section-label">💡 策略解讀</div><div class="strategy-box"><p class="strategy-text">在華盛頓，技術從來不只是技術。Groq 能獲得 NVIDIA 的鉅額授權交易，其背後的政治資本不容忽視。這提醒投資人，在評估 2026 年 AI 獨角獸時，必須將「政治關聯度 (Political Capital)」納入風險模型。</p></div></div>
+                    <a href="https://money.udn.com/money/story/5599/9226560" target="_blank" class="read-source-btn">閱讀原始文章 (經濟日報) ↗</a>
+                </div>
+
+                <div id="tab-5" class="tab-content">
+                    <div class="detail-header"><h2 class="detail-title">AI 強勁動能！經部估全年製造業生產指數將創新高</h2><div class="tags"><span class="tag">#Manufacturing</span><span class="tag">#Economy</span></div></div>
+                    <div class="detail-section"><div class="section-label">⚡ 重點速報</div><div class="highlight-box">11 月製造業生產指數創歷年同月新高，年增 17.35%，寫下連 21 紅紀錄，主要由 AI 與高效能運算需求驅動。</div></div>
+                    <div class="detail-section"><div class="section-label">📊 關鍵細節</div><ul class="detail-list"><li>指數表現：年增 17.35%，連 21 個月正成長。</li><li>主要推手：電子零組件業、電腦電子產品光學製品業。</li><li>2025 預估：全年成長約 17%。</li></ul></div>
+                    <div class="detail-section"><div class="section-label">💡 策略解讀</div><div class="strategy-box"><p class="strategy-text">這是「AI 硬著陸」至實體經濟的最佳證據。不同於網路泡沫，AI 正在消耗大量的電力、晶片與設備，支撐起龐大的製造業供應鏈。只要美系 CSP 業者的資本支出 (CapEx) 不減，台灣製造業的榮景就能延續。</p></div></div>
+                    <a href="https://money.udn.com/money/story/10869/9224367" target="_blank" class="read-source-btn">閱讀原始文章 (經濟日報) ↗</a>
+                </div>
+
+                <div id="tab-6" class="tab-content">
+                    <div class="detail-header"><h2 class="detail-title">AI 帶旺外銷訂單！11月創歷年單月新高</h2><div class="tags"><span class="tag">#Export</span><span class="tag">#Taiwan</span></div></div>
+                    <div class="detail-section"><div class="section-label">⚡ 重點速報</div><div class="highlight-box">台灣 11 月外銷訂單達 729.2 億美元，年增 39.5%，創四年半最大增幅，全年有機會突破 7,500 億美元。</div></div>
+                    <div class="detail-section"><div class="section-label">📊 關鍵細節</div><ul class="detail-list"><li>訂單金額：729.2 億美元 (MoM +39.5%)。</li><li>主力產品：資訊通信產品 (伺服器)、電子產品 (晶片)。</li><li>趨勢：AI 伺服器需求呈現「淡季不淡」的強勁走勢。</li></ul></div>
+                    <div class="detail-section"><div class="section-label">💡 策略解讀</div><div class="strategy-box"><p class="strategy-text">數據顯示 AI 需求具有極強的韌性。即便消費性電子（手機、PC）復甦緩慢，但企業端的 AI 基礎建設需求完全彌補了缺口。這是一波由 B2B 驅動的超級循環。</p></div></div>
+                    <a href="https://money.udn.com/money/story/10869/9222547" target="_blank" class="read-source-btn">閱讀原始文章 (經濟日報) ↗</a>
+                </div>
+
+                <div id="tab-7" class="tab-content">
+                    <div class="detail-header"><h2 class="detail-title">人工智慧基本法三讀通過！明定七大原則</h2><div class="tags"><span class="tag">#Regulation</span><span class="tag">#Law</span></div></div>
+                    <div class="detail-section"><div class="section-label">⚡ 重點速報</div><div class="highlight-box">立法院三讀通過《人工智慧基本法》，明定國科會為主管機關，設立公平、問責等七大原則，並要求高風險 AI 需強制標示。</div></div>
+                    <div class="detail-section"><div class="section-label">📊 關鍵細節</div><ul class="detail-list"><li>主管機關：國科會 (NSTC)。</li><li>核心規範：高風險應用標示、隱私保護、演算法透明度。</li><li>產業利多：政府應寬列預算推動研發與應用。</li></ul></div>
+                    <div class="detail-section"><div class="section-label">💡 策略解讀</div><div class="strategy-box"><p class="strategy-text">法規落地是產業成熟的標誌。這消除了企業導入 AI 的法律不確定性，尤其是金融與醫療業。未來「合規科技 (RegTech)」與「AI 治理顧問」將成為新的剛需市場。</p></div></div>
+                    <a href="https://www.bnext.com.tw/article/85606/ai-basic-law-taiwan" target="_blank" class="read-source-btn">閱讀原始文章 (數位時代) ↗</a>
+                </div>
+
+                <div id="tab-8" class="tab-content">
+                    <div class="detail-header"><h2 class="detail-title">AI 需求撐盤，全台電商交易衝破 8 兆元</h2><div class="tags"><span class="tag">#Ecommerce</span><span class="tag">#Application</span></div></div>
+                    <div class="detail-section"><div class="section-label">⚡ 重點速報</div><div class="highlight-box">去年電商交易額達 8.1 兆元創歷史新高，AI 技術在精準推薦與自動化客服的應用，大幅提升了交易效率與轉化率。</div></div>
+                    <div class="detail-section"><div class="section-label">📊 關鍵細節</div><ul class="detail-list"><li>交易總額：8.1 兆元。</li><li>AI 貢獻：提升廣告投報率 (ROAS)、降低客服成本。</li><li>趨勢：零售業已成為 AI 應用滲透率最高的產業之一。</li></ul></div>
+                    <div class="detail-section"><div class="section-label">💡 策略解讀</div><div class="strategy-box"><p class="strategy-text">當大家還在談論 Generative AI 何時變現時，電商產業已經默默用 AI 賺得盆滿缽滿。這證明了「流程優化」與「預測式 AI」在現階段的商業價值，遠高於炫技式的生成內容。</p></div></div>
+                    <a href="https://money.udn.com/money/story/10869/9222113" target="_blank" class="read-source-btn">閱讀原始文章 (經濟日報) ↗</a>
+                </div>
+
+                <div id="tab-9" class="tab-content">
+                    <div class="detail-header"><h2 class="detail-title">2026年美股展望：AI 狂潮下的暴漲暴跌恐成常態</h2><div class="tags"><span class="tag">#Investment</span><span class="tag">#MarketOutlook</span></div></div>
+                    <div class="detail-section"><div class="section-label">⚡ 重點速報</div><div class="highlight-box">華爾街預警 2026 年市場將在「錯失 AI 機會的恐懼 (FOMO)」與「泡沫破裂的擔憂」中拉鋸，波動率恐大幅上升。</div></div>
+                    <div class="detail-section"><div class="section-label">📊 關鍵細節</div><ul class="detail-list"><li>風險指標：VIX 指數可能失控。</li><li>心理戰：市場對 AI 變現能力的耐心正在減少。</li><li>建議：關注具備實質獲利能力的 AI 基礎建設股。</li></ul></div>
+                    <div class="detail-section"><div class="section-label">💡 策略解讀</div><div class="strategy-box"><p class="strategy-text">投資人的蜜月期結束了。2026 年市場將要求企業交出「AI 獲利成績單」。無法證明 AI 能降本增效的公司將面臨估值修正，資金將更集中於「賣水人」（硬體、能源、數據）。</p></div></div>
+                    <a href="https://money.udn.com/money/story/123398/9220036" target="_blank" class="read-source-btn">閱讀原始文章 (經濟日報) ↗</a>
+                </div>
+
+                <div id="tab-10" class="tab-content">
+                    <div class="detail-header"><h2 class="detail-title">OpenAI 推出 GPT-5.2-Codex 模型，特化代理式開發</h2><div class="tags"><span class="tag">#OpenAI</span><span class="tag">#DevTools</span><span class="tag">#Agentic</span></div></div>
+                    <div class="detail-section"><div class="section-label">⚡ 重點速報</div><div class="highlight-box">OpenAI 發布 GPT-5.2-Codex，專為軟體工程與防禦型資安調校，能更好地執行系統重構等複雜代理任務。</div></div>
+                    <div class="detail-section"><div class="section-label">📊 關鍵細節</div><div class="highlight-box"></div><ul class="detail-list"><li>型號：GPT-5.2-Codex。</li><li>強項：上下文壓縮、長期任務穩定性 (Long-horizon tasks)。</li><li>目標：取代初階工程師，實現「半自動化開發」。</li></ul></div>
+                    <div class="detail-section"><div class="section-label">💡 策略解讀</div><div class="strategy-box"><p class="strategy-text">OpenAI 正在垂直整合開發者生態。透過特化模型，他們試圖將「寫程式」變成一種「自然語言指令」。這對軟體外包產業是巨大威脅，但對企業內部開發效率則是指數級的提升。</p></div></div>
+                    <a href="https://www.ithome.com.tw/news/172932" target="_blank" class="read-source-btn">閱讀原始文章 (iThome) ↗</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="view-competitor" class="view-section">
+    <header>
+        <h1>Global Financial AI Trend Watch</h1>
+        <div class="subtitle">Focus: 2025/07 - 2025/11 (Real-World Verified Cases)</div>
+    </header>
+
+    <div class="filter-bar">
+        <label for="monthFilter">📅 篩選月份：</label>
+        <select id="monthFilter" onchange="filterCards()">
+            <option value="all">全部顯示 (All)</option>
+            <option value="2025-12">2025年 12月 (Latest)</option>
+            <option value="2025-11">2025年 11月</option>
+            <option value="2025-10">2025年 10月</option>
+            <option value="2025-09">2025年 09月</option>
+            <option value="2025-08">2025年 08月</option>
+            <option value="2025-07">2025年 07月</option>
+        </select>
+    </div>
+
+    <div class="container">
+        <div class="columns-wrapper">
+            
+            <div class="column tw-col">
+                <div class="col-header tw-header">🇹🇼 台灣市場 (Taiwan)</div>
+
+                <div class="card" data-date="2025-12">
+                    <div class="meta-row">
+                        <span class="date-badge">2025/12/24</span>
+                        <span>Taipei</span>
+                    </div>
+                    <span class="company">SinoPac Holdings (永豐金控)</span>
+                    <h3 class="product-title">iWish 智選與 AI Agent 戰略</h3>
+                    <p class="summary">
+                        於首屆「永豐金控科技年會」上，發表 2025 核心戰略「AI Agent」。繼 2024 年推出 Orbit.AI 投資水晶球後，進一步推出「iWish」智能理財服務，利用 Agentic AI 技術主動拆解客戶財務目標並執行配置，標誌著銀行服務從被動查詢轉向主動代理。
+                    </p>
+                    <div class="insight-box">
+                        <span class="insight-title">💡 Insight: 商業動機</span>
+                        <p class="insight-text"><strong>服務主動化：</strong> 傳統理財機器人僅能提供建議，Agent 則能「執行」。永豐的動機在於搶佔「懶人理財」的最後一哩路，透過 AI 代勞來提高客戶的資產留存率 (AUM)。</p>
+                    </div>
+                    <a href="https://www.bnext.com.tw/article/89620/sinopac1224" target="_blank" class="source-link">Source: 數位時代</a>
+                </div>
+
+                <div class="card" data-date="2025-11">
+                    <div class="meta-row">
+                        <span class="date-badge">2025/11/12</span>
+                        <span>Taipei</span>
+                    </div>
+                    <span class="company">CTBC Bank (中國信託)</span>
+                    <h3 class="product-title">PathMatch AI 碳金融管理平台</h3>
+                    <p class="summary">
+                        中信銀發布「AI 碳金融管理平台 PathMatch」，利用 AI 自動識別與分類企業的碳排放數據，並對接供應鏈金融服務。解決了中小企業碳盤查成本高昂、數據不透明的痛點，並將 ESG 績效直接連結融資利率。
+                    </p>
+                    <div class="insight-box">
+                        <span class="insight-title">💡 Insight: 護城河分析</span>
+                        <p class="insight-text"><strong>供應鏈綁定：</strong> 透過 AI 解決企業最頭痛的 ESG 合規問題，中信銀不僅是資金提供方，更成為企業營運的必要系統。這種「軟體+金融」的模式建立了極高的轉換成本壁壘。</p>
+                    </div>
+                    <a href="https://money.udn.com/money/story/5613/9138180" target="_blank" class="source-link">Source: 經濟日報</a>
+                </div>
+
+                <div class="card" data-date="2025-10">
+                    <div class="meta-row">
+                        <span class="date-badge">2025/10/17</span>
+                        <span>Taipei / Global</span>
+                    </div>
+                    <span class="company">Taipei Fubon Bank (台北富邦銀行)</span>
+                    <h3 class="product-title">AI 行銷模型獲 Cloudera 全球大獎</h3>
+                    <p class="summary">
+                        北富銀憑藉「AI 行銷模型」榮獲 Cloudera Data Impact Award。該模型能精準預測客戶對 24 種金融商品（如信貸、房貸轉貸）的興趣，並自動計算最佳接觸時間，將行銷轉換率大幅提升，證明台灣金融 AI 實力已達國際水準。
+                    </p>
+                    <div class="insight-box">
+                        <span class="insight-title">💡 Insight: 競爭態勢</span>
+                        <p class="insight-text"><strong>精準打擊：</strong> 在獲客成本日益高昂的環境下，北富銀的 AI 模型能比同業更早發現客戶的「隱性需求」（如轉貸動機），形成強大的業務掠奪能力。</p>
+                    </div>
+                    <a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?id=0000735299_FBN3JA6Q8DR0TNLFRI1C5" target="_blank" class="source-link">Source: DIGITIMES</a>
+                </div>
+
+                <div class="card" data-date="2025-09">
+                    <div class="meta-row">
+                        <span class="date-badge">2025/09/02</span>
+                        <span>Taipei</span>
+                    </div>
+                    <span class="company">FSC (金管會)</span>
+                    <h3 class="product-title">金融專用 AI 大語言模型計畫</h3>
+                    <p class="summary">
+                        金管會主委彭金隆宣布，正積極開發「金融 AI 大語言模型」，預計最快明年上線。此計畫旨在為中小型金融機構提供一個合規、懂金融術語的 AI 基礎設施，解決通用 AI 模型在金融場景中易產生幻覺與資安疑慮的問題。
+                    </p>
+                    <div class="insight-box">
+                        <span class="insight-title">💡 Insight: 護城河分析</span>
+                        <p class="insight-text"><strong>基礎建設共享：</strong> 這將重塑台灣金融科技的競爭格局。一旦「公版大模型」上線，中小型券商將能以低成本獲得 AI 能力，迫使大型金控必須在「應用層」創新，而非僅靠算力優勢。</p>
+                    </div>
+                    <a href="https://money.udn.com/money/story/5613/8977371" target="_blank" class="source-link">Source: 經濟日報</a>
+                </div>
+
+                <div class="card" data-date="2025-11">
+                    <div class="meta-row">
+                        <span class="date-badge">2025/11/13</span>
+                        <span>Taipei</span>
+                    </div>
+                    <span class="company">Taiwan Financial Services Roundtable</span>
+                    <h3 class="product-title">2025 金融科技投資創新高</h3>
+                    <p class="summary">
+                        金融總會發布調查，預估 2025 年台灣金融業投入 FinTech 經費將達 448 億元，創歷史新高。其中銀行業佔比 73%，重點投資於「AI 智能理財」與「資安聯防」。顯示 AI 已從實驗室專案轉變為軍備競賽的核心。
+                    </p>
+                    <div class="insight-box">
+                        <span class="insight-title">💡 Insight: 競爭態勢</span>
+                        <p class="insight-text"><strong>資本戰：</strong> 數據顯示金融科技已進入「資本密集」階段。小型券商若無足夠預算投入 AI 基礎建設，將面臨被邊緣化的風險，產業整併潮可能加速。</p>
+                    </div>
+                    <a href="https://money.udn.com/money/story/5613/9138180" target="_blank" class="source-link">Source: 經濟日報</a>
+                </div>
+
+            </div>
+
+            <div class="column global-col">
+                <div class="col-header global-header">🌏 國際市場 (Global)</div>
+
+                <div class="card" data-date="2025-12">
+                    <div class="meta-row">
+                        <span class="date-badge">2025/12/26</span>
+                        <span>Global</span>
+                    </div>
+                    <span class="company">McKinsey (麥肯錫)</span>
+                    <h3 class="product-title">Agentic AI 將提升銀行 ROE 4%</h3>
+                    <p class="summary">
+                        麥肯錫發布《2025 全球銀行業年度報告》，指出「Agentic AI（代理人 AI）」將是下一波成長關鍵。報告預測，若銀行能將 AI Agent 嵌入核心流程（如自動化放貸審核），長期有望提升股東權益報酬率 (ROE) 達 4 個百分點，拉大領先者與落後者的差距。
+                    </p>
+                    <div class="insight-box">
+                        <span class="insight-title">💡 Insight: 商業動機</span>
+                        <p class="insight-text"><strong>生產力紅利：</strong> 報告直指 AI 的價值不在於「噱頭」，而在於「營運槓桿」。能率先用 AI 取代中後台人力的銀行，將擁有更健康的成本收入比 (CIR)。</p>
+                    </div>
+                    <a href="https://www.bnext.com.tw/article/89618/mckinsey-agentic-ai" target="_blank" class="source-link">Source: 數位時代</a>
+                </div>
+
+                <div class="card" data-date="2025-11">
+                    <div class="meta-row">
+                        <span class="date-badge">2025/11/11</span>
+                        <span>APAC / Global</span>
+                    </div>
+                    <span class="company">Visa</span>
+                    <h3 class="product-title">AI 商務代理人 (AI Commercial Agent)</h3>
+                    <p class="summary">
+                        Visa 宣布將於明年初在亞太區啟動「AI 商務」試點。這項技術允許消費者的 AI 代理（如手機裡的助理）直接與商家的 AI 代理溝通並完成支付，無需人工介入。Visa 的角色在於提供底層的信任驗證，確保 AI 之間的交易安全。
+                    </p>
+                    <div class="insight-box">
+                        <span class="insight-title">💡 Insight: 護城河分析</span>
+                        <p class="insight-text"><strong>基礎設施轉型：</strong> 隨著交易主體從「人」轉向「AI」，支付巨頭正轉型為「AI 認證中心」。這確保了即使在機器人經濟時代，Visa 仍是不可或缺的過路費收費者。</p>
+                    </div>
+                    <a href="https://money.udn.com/money/story/5613/9137428" target="_blank" class="source-link">Source: 經濟日報</a>
+                </div>
+
+                <div class="card" data-date="2025-11">
+                    <div class="meta-row">
+                        <span class="date-badge">2025/11/18</span>
+                        <span>New York</span>
+                    </div>
+                    <span class="company">Robinhood / Fintechs</span>
+                    <h3 class="product-title">預測市場 (Prediction Markets) 與 AI</h3>
+                    <p class="user-case">
+                        在 Yahoo 財經高峰會上，Robinhood CEO 指出「預測市場」將是成長最快的業務。結合 AI 分析海量輿情與交易數據，Fintech 平台能提供更精準的事件型合約（如大選預測），將金融交易從傳統資產擴展至「事件結果」。
+                    </p>
+                    <div class="insight-box">
+                        <span class="insight-title">💡 Insight: 競爭態勢</span>
+                        <p class="insight-text"><strong>新資產類別：</strong> 當傳統股票交易手續費趨近於零，券商需要新的高頻交易場景。AI 驅動的預測市場創造了高黏著度、高話題性的新賭局，是吸引年輕世代的關鍵。</p>
+                    </div>
+                    <a href="https://money.udn.com/money/story/5618/9146110" target="_blank" class="source-link">Source: 經濟日報</a>
+                </div>
+
+                <div class="card" data-date="2025-09">
+                    <div class="meta-row">
+                        <span class="date-badge">2025/09/30</span>
+                        <span>Greater China</span>
+                    </div>
+                    <span class="company">Visa</span>
+                    <h3 class="product-title">大中華區總裁任命與 AI 戰略</h3>
+                    <p class="summary">
+                        Visa 任命前 Intel 高層張文翊為大中華區總裁，此舉被視為強化「科技」基因的訊號。重點戰略將放在「智慧商務」與「AI 防詐」，利用 AI 分析跨境交易模式，解決大中華區複雜的跨境支付痛點。
+                    </p>
+                    <div class="insight-box">
+                        <span class="insight-title">💡 Insight: 商業動機</span>
+                        <p class="insight-text"><strong>科技轉型：</strong> 支付業的競爭已不再是通路覆蓋率，而是「科技含金量」。聘請科技背景高層顯示 Visa 意圖將自身從金融機構轉型為深度的科技平台。</p>
+                    </div>
+                    <a href="https://money.udn.com/money/story/5612/9037800" target="_blank" class="source-link">Source: 經濟日報</a>
+                </div>
+
+                <div class="card" data-date="2025-12">
+                    <div class="meta-row">
+                        <span class="date-badge">2025/12/03</span>
+                        <span>Global</span>
+                    </div>
+                    <span class="company">AWS / TwelveLabs</span>
+                    <h3 class="product-title">代理經濟基礎設施 (Agentic Economy)</h3>
+                    <p class="summary">
+                        在 AWS re:Invent 2025 大會上，AWS 展示了與金融支付業者的合作，構建「代理經濟」基礎設施。透過 TwelveLabs 的影片理解技術，AI 能自動審核保險理賠影片，或透過視覺 AI 輔助支付驗證，大幅降低人工審核成本。
+                    </p>
+                    <div class="insight-box">
+                        <span class="insight-title">💡 Insight: 競爭態勢</span>
+                        <p class="insight-text"><strong>多模態競爭：</strong> 金融 AI 已從純文字（LLM）進化到多模態（Video/Image）。能掌握「視覺理解」技術的保險與銀行業者，將在理賠效率與客戶體驗上建立巨大的護城河。</p>
+                    </div>
+                    <a href="https://genai.digitimes.com.tw/avivid/blog/detail/2c7d68da5b1b1db1bcea000f3e6dc254b99d9d2ccf1140bf1f8cd67f9e7be5be" target="_blank" class="source-link">Source: DIGITIMES</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="view-workflow" class="view-section">
+    <div class="container">
+        <div class="workflow-header">
+            <h1>Human-AI Collaboration Model</h1>
+            <p>我們如何與 Gemini 協作，打造高效 AI 戰情室</p>
+        </div>
+
+        <div class="workflow-steps">
+            <div class="step-card">
+                <div class="step-badge">STEP 01: 廣度搜索</div>
+                <div class="step-title">🌐 採集全球 AI 關鍵動態</div>
+                <p style="text-align: center; color: #ccc;">利用 Gemini 的即時聯網能力，快速掃描本週全球科技大事。</p>
+                <div class="prompt-container">
+                    <span class="prompt-label">USER PROMPT:</span>
+                    <p class="prompt-text" id="prompt-1" style="height: 300px; overflow-y: scroll; border: 1px solid #444; padding: 10px; background-color: #0d1b2a;">這次的任務是希望你可以作為一個爬蟲，能夠為去我指定的網站們搜集回最新的AI新聞，而且我可以明確的告訴你現在的日期是，2025/12/26，請不要找2024年的新聞給我，我需要的是2025/12/26本週(2025/12/19~2025/12/26)的AI相關新聞，至少10篇，這些新聞通常有幾種特點：談論AI趨勢、各大巨頭的技術發展、人工智慧應用亮點等包含但不限於這些，特定網站如下，你需要至這些網站瀏覽出我要的新聞，並且保留原始新聞的網址，如果原始網址沒辦法連結回那篇新聞就請爬一篇新的來替換
+https://www.bnext.com.tw/categories/ai
+https://money.udn.com/money/cate/123428?from=edn_navibar
+https://money.udn.com/money/cate/5595?from=edn_navibar
+https://bw.businessweekly.com.tw/Event/2025/AIempowersall/
+https://www.digitimes.com/tag/ai/0019280.html?utm_source=chatgpt.com
+https://spectrum.ieee.org/topic/artificial-intelligence/?utm_source=chatgpt.com
+https://www.axios.com/technology/automation-and-ai
+https://www.aiposthub.com/
+https://www.rundown.ai/
+
+
+請將你找到的文章以表格的方式呈現，包含：新聞發表日期、文章主題（繁體中文）、採集原因/亮點、原始新聞完整網址、100字內新聞速讀摘要</p>
+                    <button class="copy-btn" onclick="copyText('prompt-1')">📋 Copy</button>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-badge">STEP 02: 垂直聚焦</div>
+                <div class="step-title">🏦 鎖定金融與 FinTech 應用</div>
+                <p style="text-align: center; color: #ccc;">針對金融業需求，深挖國內外同業的落地案例與應用場景。</p>
+                <div class="prompt-container">
+                    <span class="prompt-label">USER PROMPT:</span>
+                    <p class="prompt-text" id="prompt-2" style="height: 300px; overflow-y: scroll; border: 1px solid #444; padding: 10px; background-color: #0d1b2a;">這次的任務是希望你可以作為一個爬蟲，能夠為去我指定的網站們搜集回最新和金融業相關的AI新聞（至少10篇），而且我可以明確的告訴你現在的日期是，2025/12/26，請不要找2024年的新聞給我，我需要的是2025/01/01至現在(2026/12/26)的AI相關新聞，這些新聞通常有幾種特點：金融業應用、金融業新產品/服務、金融業建置AI基礎建設、金融業人工智慧應用亮點等包含但不限於這些，特定網站如下：<br>https://www.bnext.com.tw/categories/ai<br>https://money.udn.com/money/cate/123428?from=edn_navibar<br>https://money.udn.com/money/cate/5595?from=edn_navibar<br>https://bw.businessweekly.com.tw/Event/2025/AIempowersall/<br>https://www.digitimes.com/tag/ai/0019280.html?utm_source=chatgpt.com<br>https://spectrum.ieee.org/topic/artificial-intelligence/?utm_source=chatgpt.com<br>https://www.axios.com/technology/automation-and-ai<br>https://www.aiposthub.com/<br><br>金融業包涵：證券、銀行、人壽、支付業、服務金融業的科技業<br><br>請將你找到的文章以表格的方式呈現，包含：文章主題（繁體中文）、採集原因/亮點、原始新聞網址、100字內新聞速讀摘要</p>
+                    <button class="copy-btn" onclick="copyText('prompt-2')">📋 Copy</button>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-badge">STEP 03: 人工決策</div>
+                <div class="step-title">🧠 關鍵情報篩選 (Human-in-the-loop)</div>
+                <div class="interaction-box">
+                    <p class="interaction-text">"Gemini 已為您彙整 20 篇相關新聞。請選擇您想深入分析的項目？"</p>
+                    <p style="margin-top: 10px; color: #e94560;">➜ 人類管理者：選擇最具戰略價值的 10 篇新聞進行保留。</p>
+                </div>
+                <p style="text-align: center; color: #ccc; margin-top: 20px;">此步驟確保了週報的「雜訊過濾」與「觀點正確性」，AI 負責廣度，人類負責精度。</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-badge">STEP 04: 智能生成</div>
+                <div class="step-title">⚡ 自動化 HTML 報告產出</div>
+                <p style="text-align: center; color: #ccc;">將篩選後的資訊，依據指定的 HTML 模板與視覺風格進行封裝。</p>
+                <div class="prompt-container">
+                    <span class="prompt-label">USER PROMPT:</span>
+                    <p class="prompt-text" id="prompt-4" style="height: 300px; overflow-y: scroll; border: 1px solid #444; padding: 10px; background-color: #0d1b2a;">接下來我要請你生成html
+
+角色設定： 你是一位在華爾街與矽谷擁有 10 年經驗的資深 AI 產業分析師，同時也是一位精通前端設計的工程師。你的專長是從雜亂的資訊中提煉出對金融業高管有價值的商業洞察，並能製作出充滿「戰情室」風格的高互動 HTML 網頁。
+任務目標： 請閱讀剛才你爬蟲回來的那10篇新聞及你剛剛生成的表格，套用進去我給你的這份html模板，依照指令完成內容填寫，你不可以改掉除了變數以外的地方，尤其是CSS樣式，因為本來的顏色及排版已經是被限制的了
+
+請將以下變數替換成指定內容
+{YYYY} : 現在的年份
+{MM} : 現在的月份
+{W} : 現在的日期為當月第幾週
+{executiveSummaryDetail} : 綜合本週我們精選的新聞，提煉出一個非AI產業或專家也能輕易理解的核心戰略摘要，且要將這幾篇新聞共同趨勢特別點出，勿流水帳且勿重複新聞內容，要具有標竿的見解與亮點，謹記你的身分是資深的AI產業分析師。
+
+Class為exec-analysis的div元件，主要用來作為面向分析，你要綜合本週的新聞產出1~3個對AI發展、金融業應用、投資熱潮與資金走向等命題(包括但不限於)，以你資深分析師的觀點，要找出最適合本週的分析觀點，不需要硬寫必須要真的有的面向才能列出主題，這個Class看你有產生幾個面向主題就重複幾次並取代以下變數
+
+{pointTitle} : 觀點主題
+{pointDetail} : 列點式內容，內容要淺顯易懂且要言之有理，且觀點來自那一份新聞要能超連結過去(news-section)
+
+Class為news-section的div元件，是用來顯示本週所有的精選新聞列表，依照本週有幾篇精選新聞重複幾次，且可以Tab方式來做新聞切換，
+其中news-list裡的變數如下:
+{newsTitleNo} : 是新聞編號，格式為兩位數，從01開始編號(01, 02, 03 ....etc)
+{newsTitle} : 本篇新聞標題，若非繁體中文要翻譯成繁體中文
+{newsLight}: 一句話簡介本篇新聞
+
+其中tab-content-container裡的變數如下:
+{newsTitle} : 本篇新聞標題，若非繁體中文要翻譯成繁體中文，要跟news-list中這篇新聞名稱一樣
+{newsFast} : 重點速報，一句話總結這篇新聞的核心亮點與產業地位或其他重要資訊
+
+{newsKey} : 關鍵細節，3-4點具體數據、規格或時程
+
+{newsStrategy} : 策略解讀，是每篇新聞最重要的部分，分析商業動機、護城河或競爭態勢等商業行為，不要重複新聞內容，要讓讀者知道這篇新聞有什麼啟發
+{newsSourceHref}: 請填入這篇新聞的原始網址</p>
+                    <button class="copy-btn" onclick="copyText('prompt-4')">📋 Copy</button>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-badge">STEP 05: 價值總結</div>
+                <div class="step-title">🤝 人機分工協作矩陣</div>
+                <table class="role-matrix">
+                    <thead>
+                        <tr>
+                            <th width="50%">🤖 Gemini (AI) 的角色</th>
+                            <th width="50%">🧑‍💻 Human (團隊) 的價值</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>海量掃描：</strong> 1秒閱讀數萬字報告。</td>
+                            <td><strong>戰略定調：</strong> 決定本週關注的「核心主題」。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>格式標準化：</strong> 生成完美的 HTML/CSS 代碼。</td>
+                            <td><strong>專業判讀：</strong> 驗證新聞對金融業的真實影響力。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>多語言翻譯：</strong> 瞬間打破英/日文資訊隔閡。</td>
+                            <td><strong>洞察延伸：</strong> 提出「投資熱點」與「管理啟示」。</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" style="text-align: center; border-top: 1px solid #533483; padding-top: 20px; color: #fff;">
+                                <em>人類需要的核心技能：AI 溝通力 (Prompting)、市場敏銳度、邏輯架構力</em>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // View Switching Logic
+    function switchView(viewName) {
+        document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+        document.getElementById('view-' + viewName).classList.add('active');
+        
+        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+        document.querySelector(`.nav-btn[data-target="view-${viewName}"]`).classList.add('active');
+
+        window.scrollTo(0, 0);
+    }
+
+    // Tab Switching for Weekly View
+    function openTab(tabId) {
+        document.querySelectorAll('.news-item').forEach(el => el.classList.remove('active'));
+        const activeItem = document.querySelectorAll('.news-item')[tabId - 1];
+        if (activeItem) activeItem.classList.add('active');
+
+        document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+        const activeContent = document.getElementById('tab-' + tabId);
+        if (activeContent) activeContent.classList.add('active');
+    }
+    
+    // Jump to News Section
+    function jumpToNews(tabId) {
+        openTab(tabId);
+        const section = document.getElementById('news-section-anchor');
+        if (section) {
+            const yOffset = -70; 
+            const y = section.getBoundingClientRect().top + window.pageYOffset + yOffset;
+            window.scrollTo({top: y, behavior: 'smooth'});
+        }
+    }
+
+    // Filter Logic for Competitor Page
+    function filterCards() {
+        const selectedMonth = document.getElementById('monthFilter').value;
+        const cards = document.querySelectorAll('#view-competitor .card');
+
+        cards.forEach(card => {
+            const cardDate = card.getAttribute('data-date');
+            if (selectedMonth === 'all' || cardDate === selectedMonth) {
+                card.classList.remove('hidden');
+                card.style.display = 'block';
+            } else {
+                card.classList.add('hidden');
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    // Copy to Clipboard Function
+    function copyText(elementId) {
+        const text = document.getElementById(elementId).innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            alert("Prompt Copied to Clipboard!");
+        }).catch(err => {
+            console.error('Failed to copy: ', err);
+        });
+    }
+</script>
+
+</body>
+</html>
